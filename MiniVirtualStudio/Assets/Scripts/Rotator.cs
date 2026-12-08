@@ -4,21 +4,68 @@ using UnityEngine;
 public class Rotator : MonoBehaviour
 {
     // 초당 회전 각도. [SerializeField]라서 private인데도 Inspector에서 수정 가능.
-    [SerializeField] float degreesPerSecond = 30f;
+    [SerializeField] float degreesPerSecond = 90f;
 
     // (선택) 설정 파일을 넣으면 시작할 때 거기 값으로 덮어쓴다. 비워 두면 위 값을 그대로 쓴다.
     [SerializeField] StudioSettings settings;
 
+    // (선택) 속도 조절 채널. 비워 두면 속도 조절 기능 없이 돌기만 한다.
+    [SerializeField] CommandChannel fasterChannel;
+    [SerializeField] CommandChannel slowerChannel;
+    [SerializeField] float step = 30f;   // 한 번 누를 때 바뀌는 각도
+
     void Start()
     {
-        // TODO: settings가 비어 있지 않으면, degreesPerSecond를 settings의 회전 속도로 바꾸세요.
-        //       힌트 1: "비어 있지 않으면"은 Dart와 같은 != null 비교예요.
-        //       힌트 2: StudioSettings.cs에서 회전 속도를 읽는 이름을 보세요.
         if (settings != null)
         {
             degreesPerSecond = settings.OrbitDegreesPerSecond;
         }
+    }
 
+    void OnEnable()
+    {
+        // TODO 1: fasterChannel이 비어 있지 않으면, Raised에 SpeedUp을 구독하세요.
+        // TODO 2: slowerChannel이 비어 있지 않으면, Raised에 SpeedDown을 구독하세요.
+        //         (Cube의 Rotator처럼 채널을 안 넣은 경우도 있어서 null 확인이 필요해요)
+
+        if (fasterChannel != null)
+        {
+            fasterChannel.Raised += SpeedUp;
+            
+        }
+        if (slowerChannel != null)
+        {
+            slowerChannel.Raised += SpeedDown;
+        }
+
+    }
+
+    void OnDisable()
+    {
+        // TODO 3: TODO 1, 2와 짝이 맞게 구독을 해제하세요.
+        if (fasterChannel != null)
+        {
+            fasterChannel.Raised -= SpeedUp;
+            
+        }
+        if (slowerChannel != null)
+        {
+            slowerChannel.Raised -= SpeedDown;
+        }
+    }
+
+    void SpeedUp()
+    {
+        // TODO 4: degreesPerSecond를 step만큼 올리세요.
+        degreesPerSecond += step;
+        Debug.Log($"[Rotator] 속도 {degreesPerSecond}", this);
+    }
+
+    void SpeedDown()
+    {
+        // TODO 5: degreesPerSecond를 step만큼 내리세요. (0 아래로 내려가면 반대로 돌아요. 일단 그대로 둬도 OK)
+        degreesPerSecond -= step;
+        Debug.Log($"[Rotator] 속도 {degreesPerSecond}", this);
     }
 
     // 매 프레임 호출된다.

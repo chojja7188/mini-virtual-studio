@@ -35,3 +35,4 @@
 | 번호 | 제목 | 상태 |
 |---|---|---|
 | [0001](0001-unity-6.3-lts.md) | Unity 6.3 LTS 사용 | 채택 |
+| [0002](0002-scriptableobject-event-channel.md) | 입력과 반응을 ScriptableObject 이벤트 채널로 분리 | 채택 |

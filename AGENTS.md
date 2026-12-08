@@ -41,6 +41,9 @@ Unity 프로젝트는 `MiniVirtualStudio/`에 있다.
 - Animator 파라미터는 `Animator.StringToHash`로 캐싱한다.
 - 네트워크 값은 "늦게 들어온 사람도 알아야 하나?" 기준으로 상태(Networked/NetworkVariable)와 RPC를 구분한다. 쓰기 권한은 값마다 한 곳만 둔다.
 - 로그에는 태그를 붙인다: `[Net]`, `[Avatar]`, `[Event]`, `[Settings]`.
+- 입력(키보드, UI, 채팅 등)과 반응은 `CommandChannel`(ScriptableObject 이벤트 채널)로 연결한다. 서로 직접 참조하지 않는다 (ADR 0002).
+- 설정 에셋(`StudioSettings` 등)은 읽기 전용 시작값이다. 실행 중 바뀌는 값은 각 컴포넌트 변수에 둔다.
+- 선택 연결 필드는 `!= null` 확인 후 사용한다. 직렬화 필드 이름을 바꾸면 `[FormerlySerializedAs]`를 쓰거나 연결을 다시 확인한다.
 - 실제 크리에이터의 아바타나 저작물은 쓰지 않는다. 제페토 모델 추출물도 쓰지 않는다.
 
 ## 작업 방식
