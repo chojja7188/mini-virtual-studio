@@ -17,7 +17,7 @@ ScriptableObject + uGUI로 만든 컨트롤 패널 프로토타입. 그 과정�
 - [x] 5. Rider 라이선스가 Non-commercial인지 확인 (처음엔 30일 평가판으로 시작됐음)
 - [x] 6. 에디터 화면 익히기: 큐브 만들고 Transform 단축키(W/E/R), Play 중 값 변경
 - [x] 7. 첫 C# 스크립트: 큐브를 회전시키는 MonoBehaviour (Update, Time.deltaTime, [SerializeField])
-- [ ] 8. C# 차이점: struct(값 타입), property, ref/out
+- [x] 8. C# 차이점: struct(값 타입), property, ref/out
 - [ ] 9. 3D 기본기: 피벗 공전 카메라, LookAt + Slerp
 - [ ] 10. event/Action으로 컴포넌트 간 통신 (OnEnable 구독 / OnDisable 해제)
 - [ ] 11. ScriptableObject 설정 에셋 + uGUI 컨트롤 패널 (M1 결과물)
