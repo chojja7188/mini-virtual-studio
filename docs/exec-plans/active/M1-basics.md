@@ -23,7 +23,7 @@ ScriptableObject + uGUI로 만든 컨트롤 패널 프로토타입. 그 과정�
 - [ ] 11. ScriptableObject 설정 에셋 + uGUI 컨트롤 패널 (M1 결과물)
   - [x] ① uGUI 버튼 배치 (Canvas, Anchor, TextMeshPro)
   - [x] ② CommandChannel(ScriptableObject 이벤트 채널)로 스페이스바·버튼 → 코 색 변경 연결
-  - [ ] ③ 설정값(색 목록, 회전 속도)을 ScriptableObject 설정 에셋으로 분리
+  - [x] ③ 설정값(색 목록, 회전 속도)을 ScriptableObject 설정 에셋으로 분리
   - [ ] ④ 회전 속도 버튼/슬라이더 추가로 컨트롤 패널 완성
 
 ## 진행 로그
