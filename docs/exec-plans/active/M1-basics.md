@@ -19,12 +19,13 @@ ScriptableObject + uGUI로 만든 컨트롤 패널 프로토타입. 그 과정�
 - [x] 7. 첫 C# 스크립트: 큐브를 회전시키는 MonoBehaviour (Update, Time.deltaTime, [SerializeField])
 - [x] 8. C# 차이점: struct(값 타입), property, ref/out
 - [x] 9. 3D 기본기: 피벗 공전 카메라, LookAt + Slerp
-- [ ] 10. event/Action으로 컴포넌트 간 통신 (OnEnable 구독 / OnDisable 해제)
+- [x] 10. event/Action으로 컴포넌트 간 통신 (OnEnable 구독 / OnDisable 해제)
 - [ ] 11. ScriptableObject 설정 에셋 + uGUI 컨트롤 패널 (M1 결과물)
 
 ## 진행 로그
 - 2026-11-24: Unity 6.6으로 처음 만들었다가 LTS가 아니어서 6.3 LTS로 재생성(ADR 0001). 6.6 에디터 삭제. Rider 설치·연결까지 완료. 다음은 5번부터.
 - 2026-12-08: Rider 비영리 라이선스 확인. 큐브로 에디터 조작(Scene/Game 차이, 카메라 속도) 익힘. 첫 스크립트 Rotator.cs(Update + deltaTime + SerializeField) 동작 확인. 다음은 8번.
+- 2026-12-08: 9번 피벗 공전 카메라 + LookAtSmooth(빨간 코로 정면 표시), 10번 SpaceKeyPublisher → ColorOnPress 이벤트 연결 확인. 다음은 11번(M1 결과물).
 
 ## 결정 사항
 - Unity 6.3 LTS 고정 (ADR 0001)
