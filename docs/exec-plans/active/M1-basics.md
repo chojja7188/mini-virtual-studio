@@ -21,11 +21,16 @@ ScriptableObject + uGUI로 만든 컨트롤 패널 프로토타입. 그 과정�
 - [x] 9. 3D 기본기: 피벗 공전 카메라, LookAt + Slerp
 - [x] 10. event/Action으로 컴포넌트 간 통신 (OnEnable 구독 / OnDisable 해제)
 - [ ] 11. ScriptableObject 설정 에셋 + uGUI 컨트롤 패널 (M1 결과물)
+  - [x] ① uGUI 버튼 배치 (Canvas, Anchor, TextMeshPro)
+  - [x] ② CommandChannel(ScriptableObject 이벤트 채널)로 스페이스바·버튼 → 코 색 변경 연결
+  - [ ] ③ 설정값(색 목록, 회전 속도)을 ScriptableObject 설정 에셋으로 분리
+  - [ ] ④ 회전 속도 버튼/슬라이더 추가로 컨트롤 패널 완성
 
 ## 진행 로그
 - 2026-11-24: Unity 6.6으로 처음 만들었다가 LTS가 아니어서 6.3 LTS로 재생성(ADR 0001). 6.6 에디터 삭제. Rider 설치·연결까지 완료. 다음은 5번부터.
 - 2026-12-08: Rider 비영리 라이선스 확인. 큐브로 에디터 조작(Scene/Game 차이, 카메라 속도) 익힘. 첫 스크립트 Rotator.cs(Update + deltaTime + SerializeField) 동작 확인. 다음은 8번.
 - 2026-12-08: 9번 피벗 공전 카메라 + LookAtSmooth(빨간 코로 정면 표시), 10번 SpaceKeyPublisher → ColorOnPress 이벤트 연결 확인. 다음은 11번(M1 결과물).
+- 2026-12-08: 11-①② 완료. CommandChannel로 입력(스페이스·버튼)과 반응(ColorOnPress) 분리. TODO 빈칸 직접 작성(event 괄호, -= 해제 실수 교정). 다음은 11-③.
 
 ## 결정 사항
 - Unity 6.3 LTS 고정 (ADR 0001)
